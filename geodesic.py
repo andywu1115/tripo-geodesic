@@ -136,14 +136,14 @@ def format_point(point: tuple[float, float, float]) -> str:
 def main(args=None) -> None:
     if args is None:
         args = sys.argv[1:]
-    if not 1 <= len(args) <= 2:
-        print('Usage: geodesic.py mesh.obj [min_height]')
+    if len(args) not in (1, 3, 4):
+        print('Usage: geodesic.py mesh.obj [origin destination [min_height]]')
         sys.exit(1)
 
     vertices, faces = load_obj(args[0])
 
-    if len(args) == 2:
-        min_height = float(args[1])
+    if len(args) == 4:
+        min_height = float(args[3])
         faces = filter_faces_above(vertices, faces, min_height)
         print(f'routing only on surface above {min_height}')
 
@@ -156,7 +156,12 @@ def main(args=None) -> None:
     print(f'{len(graph):,} vertices with edges, '
           f'largest component {len(component):,}')
 
-    origin, destination = extreme_vertices(graph, component)
+    # Two vertex numbers on the command line, or the far ends of the
+    # component along X when none are given
+    if len(args) >= 3:
+        origin, destination = int(args[1]), int(args[2])
+    else:
+        origin, destination = extreme_vertices(graph, component)
     distance, path = shortest_surface_path(graph, origin, destination)
 
     print(f'origin      {origin} at {format_point(graph.vertices[origin])}')
