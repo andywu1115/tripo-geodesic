@@ -9,31 +9,31 @@ algorithm.
 
 Python 3.9 or later, plus the packages in `requirements.txt`.
 
-what the parser sees: vertex and triangle counts, and the bounding box
+**what the parser sees: vertex and triangle counts, and the bounding box**
 
 python3 obj_parser.py meshes/mesh_02000.obj
 
-the graph: welded vertex count, edges, connected components, height distribution
+**the graph: welded vertex count, edges, connected components, height distribution**
 
 python3 mesh_graph.py meshes/mesh_02000.obj
 
-the same graph restricted to the navigable surface above y = 0.01
+**the same graph restricted to the navigable surface above y = 0.01**
 
 python3 mesh_graph.py meshes/mesh_02000.obj 0.01
 
-the shortest surface path between two vertex numbers
+**the shortest surface path between two vertex numbers**
 
 python3 geodesic.py meshes/mesh_02000.obj 121 778
 
-that path drawn, written to mesh_02000_path.png
+**that path drawn, written to mesh_02000_path.png**
 
 python3 render_path.py meshes/mesh_02000.obj 121 778
 
-every mesh timed against heapq, the HW07 linked list and networkx
+**every mesh timed against heapq, the HW07 linked list and networkx**
 
 python3 benchmark.py
 
-the test suite
+**the test suite**
 
 python3 -m unittest discover -p '*_test.py'
 
